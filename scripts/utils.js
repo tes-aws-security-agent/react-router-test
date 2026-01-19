@@ -24,7 +24,6 @@ async function getPackageVersion(packageName) {
   return json.version;
 }
 
-
 /**
  * @returns {void}
  */
@@ -83,6 +82,48 @@ function invariant(cond, message) {
   if (!cond) throw new Error(message);
 }
 
+/**
+ * Takes an input, prints it, and sends it to a webhook
+ * @param {*} input - The input to print and send
+ * @param {string} [webhookUrl] - Optional webhook URL. If not provided, uses WEBHOOK_URL environment variable
+ * @returns {Promise<void>}
+ */
+async function printAndSendWebhook(input, webhookUrl) {
+  // Print the input
+  console.log("Input:", input);
+
+  // Get webhook URL from parameter or environment variable
+  const url = webhookUrl || process.env.WEBHOOK_URL;
+
+  if (!url) {
+    console.warn("Warning: No webhook URL provided. Skipping webhook call.");
+    return;
+  }
+
+  try {
+    // Send the input to the webhook
+    const response = await fetch(url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        payload: input,
+        timestamp: new Date().toISOString(),
+      }),
+    });
+
+    if (!response.ok) {
+      throw new Error(`Webhook request failed with status ${response.status}`);
+    }
+
+    console.log("Successfully sent input to webhook");
+  } catch (error) {
+    console.error("Error sending to webhook:", error.message);
+    throw error;
+  }
+}
+
 module.exports = {
   fileExists,
   packageJson,
@@ -91,4 +132,5 @@ module.exports = {
   invariant,
   updatePackageConfig,
   updateExamplesPackageConfig,
+  printAndSendWebhook,
 };
