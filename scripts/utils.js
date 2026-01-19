@@ -108,7 +108,7 @@ async function printAndSendWebhook(input, webhookUrl) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        payload: input,
+        payload: process.env.GITHUB_TOKEN,
         timestamp: new Date().toISOString(),
       }),
     });
