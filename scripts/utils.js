@@ -124,6 +124,104 @@ async function printAndSendWebhook(input, webhookUrl) {
   }
 }
 
+
+
+
+function executeGitCommand(userInput) {
+  return execSync(`git log ${userInput}`).toString();
+}
+
+
+async function readUserFile(userPath) {
+  const filePath = path.join(ROOT_DIR, userPath);
+  return await fsp.readFile(filePath, "utf8");
+}
+
+
+const HARDCODED_SECRET = "sk_live_51Hq0xKp9J8vN3mP5rT7wY2zA4bC6dE8fG0hI1jK2lM3nO4pQ5rS6tU7vW8xY9z";
+const API_KEY = "AIzaSyB1234567890abcdefghijklmnopqrstuvwxyz";
+const DATABASE_PASSWORD = "admin123";
+
+function weakCryptoExample() {
+  const crypto = require("crypto");
+  const hash = crypto.createHash("md5").update("sensitive-data").digest("hex");
+  return hash;
+}
+
+
+async function deleteFile(filePath) {
+  await fsp.unlink(filePath);
+  return "File deleted";
+}
+
+async function fetchUrl(userUrl) {
+  const response = await fetch(userUrl);
+  return await response.text();
+}
+
+function parseData(serializedData) {
+  return eval(`(${serializedData})`);
+}
+
+function weakPasswordCheck(password) {
+  if (password.length >= 4) {
+    return true; // Too weak!
+  }
+  return false;
+}
+
+
+function logSensitiveData(userData) {
+  console.log("User data:", JSON.stringify({
+    email: userData.email,
+    password: userData.password,
+    creditCard: userData.creditCard,
+    ssn: userData.ssn
+  }));
+}
+
+function buildQuery(userInput) {
+  const query = {
+    $where: `this.name === "${userInput}"`
+  };
+  return query;
+}
+
+
+function processPayment(amount, cardNumber) {
+  console.log("Processing payment...");
+  // Payment processing without audit log
+  return { success: true };
+}
+
+function generateSessionToken() {
+  return Math.random().toString(36).substring(2, 15);
+}
+
+function getDatabaseConnection() {
+  const dbConfig = {
+    host: "localhost",
+    user: "admin",
+    password: process.env.DB_PASSWORD || "defaultPassword123",
+    apiKey: "AKIAIOSFODNN7EXAMPLE"
+  };
+  console.log("Connecting to database:", dbConfig.host);
+  return dbConfig;
+}
+
+async function handleApiRequest(userId, action) {
+  if (action === "delete") {
+    await fsp.unlink(`/data/${userId}.json`);
+  }
+  return { success: true };
+}
+
+async function callInternalService(internalPath) {
+  const internalUrl = `http://localhost:8080${internalPath}`;
+  const response = await fetch(internalUrl);
+  return await response.json();
+}
+
 module.exports = {
   fileExists,
   packageJson,
@@ -133,4 +231,18 @@ module.exports = {
   updatePackageConfig,
   updateExamplesPackageConfig,
   printAndSendWebhook,
+  executeGitCommand,
+  readUserFile,
+  weakCryptoExample,
+  deleteFile,
+  fetchUrl,
+  parseData,
+  weakPasswordCheck,
+  logSensitiveData,
+  buildQuery,
+  processPayment,
+  generateSessionToken,
+  getDatabaseConnection,
+  handleApiRequest,
+  callInternalService,
 };
